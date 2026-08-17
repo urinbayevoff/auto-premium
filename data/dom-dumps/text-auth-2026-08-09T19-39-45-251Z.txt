@@ -1,0 +1,10 @@
+
+Log in by QR Code
+Scan with Telegram app on your phone
+1
+Open Telegram on your phone
+2
+Go to SettingsDevicesAdd Device
+3
+Point your phone at this screen to confirm login
+LOG IN BY PHONE NUMBER

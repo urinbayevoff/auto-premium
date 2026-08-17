@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en" style="--custom-bg-color: #ffffff; --custom-text-color: #000000; --custom-hint-color: #707579; --custom-link-color: #00488f; --custom-button-color: #3390ec; --custom-button-text-color: #ffffff; --custom-secondary-bg-color: #f4f4f5; --custom-header-bg-color: #ffffff; --custom-accent-text-color: #3390ec; --custom-section-bg-color: #ffffff; --custom-section-header-text-color: #3390ec; --custom-subtitle-text-color: #707579; --custom-destructive-text-color: #df3f40;"><head>
+    <meta charset="utf-8">
+    <title>Payment</title>
+    <meta name="description" content="Payment">
+    <link rel="icon" href="/favicon.svg">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+    <meta name="format-detection" content="telephone=no">
+
+    <style>
+      :root {
+        --secondary-bg-color: #efeff3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --secondary-bg-color: #131415;
+        }
+      }
+      html {
+        background-color: var(--secondary-bg-color);
+      }
+    </style>
+
+    <script>
+      (() => {
+        const VALID_THEME_KEYS = [
+          'accent_text_color',
+          'button_color',
+          'button_text_color',
+          'destructive_text_color',
+          'hint_color',
+          'link_color',
+          'secondary_bg_color',
+          'section_bg_color',
+          'section_header_text_color',
+          'text_color',
+        ];
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const themeParam = params.get('theme');
+          if (themeParam) {
+            const theme = JSON.parse(themeParam);
+            const root = document.querySelector(':root');
+            const themeKeysSet = new Set(Object.keys(theme));
+            const allKeysValid = VALID_THEME_KEYS.every((key) =>
+              themeKeysSet.has(key),
+            );
+            if (allKeysValid) {
+              Object.entries(theme).forEach(([key, value]) => {
+                const newKey = key.replace(/_/g, '-');
+                root.style.setProperty(`--custom-${newKey}`, value);
+              });
+            }
+          }
+        } catch {
+          console.warn('Unexpected URL parameter "theme".');
+        }
+      })();
+    </script>
+    <script type="module" crossorigin="" src="/assets/entry/index-C3bCV2xB.js"></script>
+    <link rel="modulepreload" crossorigin="" href="/assets/chunks/vendor-react-BLCjsNJH.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/chunks/vendor-Dh14-ylX.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/vendor/vendor-react-dom-DVjF5rSQ.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/vendor/vendor-react-router-BIrqhPef.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/vendor/vendor-net-qFyJwsfU.js">
+    <link rel="modulepreload" crossorigin="" href="/assets/vendor/vendor-qs-YW7fKIyb.js">
+    <link rel="stylesheet" crossorigin="" href="/assets/styles/vendor-am504xZE.css">
+    <link rel="stylesheet" crossorigin="" href="/assets/styles/index-DiXMenh6.css">
+  <link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/APMTokenizePage-teT799J2.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/Progress-DCCiVh7d.js"><link rel="stylesheet" crossorigin="" href="/assets/styles/Progress-BYbrWDO3.css"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/useInit-D8PUYixn.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/useTokenizationCredentials-DdlobR-Z.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/useCredentialsUrl-CJRk1lGG.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/createSystemInfo-8oeV0q8v.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/getDeviceInfo-Cbs6LDTT.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/vendor/vendor-utils-B5k4HBgh.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/tokenize-C-TN-ZGE.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/vendor/vendor-form-AcXfZyvm.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/checkRequiring-Bgr-rtg-.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/vendor/vendor-maskito-DZ_zA35C.js"><link rel="stylesheet" crossorigin="" href="/assets/styles/checkRequiring-CULvJ6jI.css"><link rel="modulepreload" as="script" crossorigin="" href="/assets/vendor/vendor-dompurify-r8glNMJW.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/useDeferredSubmit-EJx3h1-O.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/Input-CcdQlC0o.js"><link rel="stylesheet" crossorigin="" href="/assets/styles/Input-B7KZxrrM.css"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/useTranslationsLoader-BllgHOKp.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/checkCpf-bJFQYTMX.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/interpolateString-3B5rYlBx.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/checkIsPhoneNumber-BesvyaE1.js"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/checkEmail-Bh01RAhK.js"><link rel="stylesheet" crossorigin="" href="/assets/styles/tokenize-DSK1Q7dO.css"><link rel="modulepreload" as="script" crossorigin="" href="/assets/chunks/useTelegramGameProxy-DyUa1SNn.js"></head>
+
+  <body>
+    <div id="root"><div class="tyzJ8" data-testid="layout-content"><main class="zRSkg"><div class="u47G2"><form class="VgTkb" novalidate=""><fieldset class="sm9t6 _3ZpKi"><div class="BVYZf"><legend class="_0nVuH">Payment card</legend><ul class="ij7oA"><li class="NRXnK"><div class="Kh2C9"><div class="_0GoLt"><svg width="22" height="16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="j-TFP" role="img"><path d="M.76 5.85h20.5V3.73H.75v2.12ZM2.94 16h16.12c.98 0 1.72-.24 2.2-.73.5-.48.74-1.2.74-2.16V2.9c0-.97-.24-1.7-.73-2.18-.5-.49-1.23-.73-2.2-.73H2.93C1.96 0 1.22.24.74.73.23 1.2 0 1.93 0 2.9v10.2c0 .97.24 1.69.73 2.17.5.49 1.23.73 2.21.73Zm.02-1.5c-.47 0-.83-.13-1.08-.38-.25-.24-.37-.61-.37-1.1V3c0-.49.12-.86.37-1.1.25-.26.61-.38 1.08-.38h16.08c.46 0 .82.12 1.07.37.26.25.38.62.38 1.1v10.04c0 .49-.12.86-.38 1.1-.25.25-.6.37-1.07.37H2.96Z"></path></svg><div class="_7Ynqp"><input aria-label="Card number" autocomplete="cc-number" autocorrect="off" inputmode="numeric" placeholder="1234 5678 1234 5678" spellcheck="false" class="Grw12 NA-rx yvw-f" type="tel" name="paymentDetails.card.number"></div></div></div></li><li class="NRXnK"><div class="Kh2C9"><input aria-label="Card expiration date" autocomplete="cc-exp" autocorrect="off" inputmode="numeric" placeholder="MM/YY" spellcheck="false" class="Grw12 NA-rx Nazq1 Jch7S" type="tel" value="" name="paymentDetails.card.expirationDate"></div></li><li class="NRXnK F0Ww7"><div class="Kh2C9"><input aria-label="Security code" autocomplete="cc-csc" autocorrect="off" inputmode="numeric" maxlength="3" placeholder="CVC" spellcheck="false" class="Grw12 NA-rx Nazq1 xtQUp" type="tel" name="paymentDetails.card.securityCode"></div></li></ul></div></fieldset><div class="p0V4E"><button class="-Nmd1 _2ZuB7" type="submit">Done</button></div></form></div></main></div></div>
+  
+
+<script src="https://telegram.org/js/games.js" async="" id="telegram-games-js"></script></body></html>

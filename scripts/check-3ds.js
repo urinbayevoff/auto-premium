@@ -1,0 +1,14 @@
+const fs = require('fs');
+const d = 'data/dom-dumps/';
+const f = fs.readdirSync(d).filter((x) => x.startsWith('post-')).sort((a, b) => fs.statSync(d + b).mtimeMs - fs.statSync(d + a).mtimeMs)[0];
+const h = fs.readFileSync(d + f, 'utf8');
+console.log(f);
+const i = h.indexOf('Complete Payment');
+console.log('=== Complete Payment atrofi ===');
+console.log(h.slice(Math.max(0, i - 1800), i + 3000).replace(/>\s+</g, '><'));
+const fr = h.match(/<iframe[^>]*src="[^"]*"/g) || [];
+console.log('=== iframes:', fr.length, '===');
+console.log(fr.join('\n') || 'YOQ');
+const ins = h.match(/<input[^>]*>/g) || [];
+console.log('=== inputlar:', ins.length, '===');
+console.log(ins.join('\n').slice(0, 1500));
